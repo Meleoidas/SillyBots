@@ -23,7 +23,7 @@ module.exports = {
                     content: `_ _ <:sabaEars:1490071805329801326>　<@${member.user.id}>`,
                     embeds: [embed],
                 });
-                welcomeChoices[embed.index].reactions.forEach((reaction) =>
+                welcomeChoicesCW[embed.index].reactions.forEach((reaction) =>
                     msg.react(reaction),
                 );
             } else if (member.guild.id == guildId_RC) {
@@ -38,7 +38,7 @@ module.exports = {
                     content: `_ _ <:sabaEars:1490071805329801326>　<@${member.user.id}>`,
                     embeds: [embed],
                 });
-                welcomeChoices[embed.index].reactions.forEach((reaction) =>
+                welcomeChoicesRC[embed.index].reactions.forEach((reaction) =>
                     msg.react(reaction),
                 );
             }
