@@ -3,7 +3,7 @@ const {
     PermissionFlagsBits,
     InteractionContextType,
 } = require("discord.js");
-const { WelcomeEmbed, welcomeChoices } = require("../../utils/WelcomeEmbed.js");
+const { WelcomeEmbed, welcomeChoices } = require("../../utils/WelcomeEmbedCW.js");
 
 module.exports = {
     server: "CW",

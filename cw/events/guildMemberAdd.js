@@ -1,8 +1,9 @@
 const { Events } = require("discord.js");
-const { WelcomeEmbed, welcomeChoices } = require("../utils/WelcomeEmbed.js");
+const { WelcomeEmbed: WelcomeEmbedCW, welcomeChoices: welcomeChoicesCW } = require("../utils/WelcomeEmbedCW.js");
+const { WelcomeEmbed: WelcomeEmbedRC, welcomeChoices: welcomeChoicesRC } = require("../utils/WelcomeEmbedRC.js");
 
 const guildId_CW = process.env.guildId_CW;
-const guildId_RC = process.env.guildId_CW;
+const guildId_RC = process.env.guildId_RC;
 
 module.exports = {
     name: Events.GuildMemberAdd,
@@ -17,7 +18,7 @@ module.exports = {
                 const hueMsg = await hue.send(`<@${member.user.id}>`);
                 hueMsg.delete();
 
-                const embed = new WelcomeEmbed(member);
+                const embed = new WelcomeEmbedCW(member);
                 const msg = await chat.send({
                     content: `_ _ <:sabaEars:1490071805329801326>　<@${member.user.id}>`,
                     embeds: [embed],
@@ -32,7 +33,7 @@ module.exports = {
                 const hueMsg = await hue.send(`<@${member.user.id}>`);
                 hueMsg.delete();
 
-                const embed = new WelcomeEmbed(member);
+                const embed = new WelcomeEmbedRC(member);
                 const msg = await chat.send({
                     content: `_ _ <:sabaEars:1490071805329801326>　<@${member.user.id}>`,
                     embeds: [embed],
