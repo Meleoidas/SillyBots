@@ -1,10 +1,15 @@
 const { Events, MessageFlags } = require("discord.js");
+const guildId_CW = process.env.guildId_CW;
 
 module.exports = {
     name: Events.InteractionCreate,
     async execute(interaction) {
         if (interaction.isChatInputCommand()) {
-            const command = interaction.client.commands.get(interaction.commandName);
+            const commands =
+                interaction.guildId === guildId_CW
+                    ? interaction.client.commandsCW
+                    : interaction.client.commandsRC;
+            const command = commands.get(interaction.commandName);
             if (!command) {
                 console.error(`No ${interaction.commandName} found.`);
                 return;
@@ -27,7 +32,11 @@ module.exports = {
                 }
             }
         } else if (interaction.isAutocomplete()) {
-            const command = interaction.client.commands.get(interaction.commandName);
+            const commands =
+                interaction.guildId === guildId_CW
+                    ? interaction.client.commandsCW
+                    : interaction.client.commandsRC;
+            const command = commands.get(interaction.commandName);
             if (!command) {
                 console.error(`No ${interaction.commandName} found.`);
                 return;

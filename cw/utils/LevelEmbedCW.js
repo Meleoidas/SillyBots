@@ -20,7 +20,7 @@ async function getNewRole(user, msg) {
     const member = await msg.guild.members.fetch(msg.author.id);
 
     for (const [level, roleId] of Object.entries(levelRoles)) {
-        if (user.level === level) {
+        if (user.level === Number(level)) {
             await member.roles.add(roleId);
             return level;
         }
@@ -182,7 +182,7 @@ async function leaderboardPageComponents(page = 1, interaction, options = {}) {
                                 id: '1527698487179870258',
                                 name: "msaba_r"
                             })
-                            .setCustomId(`leaderboardPage:${page - 1}`)
+                            .setCustomId(`leaderboardPageCW:${page - 1}`)
                             .setDisabled(disableButtons || page <= 1),
                         new ButtonBuilder()
                             .setStyle(ButtonStyle.Secondary)
@@ -191,7 +191,7 @@ async function leaderboardPageComponents(page = 1, interaction, options = {}) {
                                 id: '1486412984623300658',
                                 name: "mSaba"
                             })
-                            .setCustomId(`leaderboardPage:${page + 1}`)
+                            .setCustomId(`leaderboardPageCW:${page + 1}`)
                             .setDisabled(disableButtons || totalUsers <= page * limit),
                         new ButtonBuilder()
                             .setStyle(ButtonStyle.Secondary)

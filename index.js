@@ -16,7 +16,9 @@ const clientCw = new Client({
     ],
 });
 
-clientCw.commands = new Collection();
+clientCw.commandsCW = new Collection();
+clientCw.commandsRC = new Collection();
+clientCw.commands = clientCw.commandsRC;
 const foldersPath = path.join(__dirname, "cw/commands");
 const commandFolders = fs.readdirSync(foldersPath);
 
@@ -29,7 +31,14 @@ for (const folder of commandFolders) {
         const filePath = path.join(commandsPath, file);
         const command = require(filePath);
         if ("data" in command && "execute" in command) {
-            clientCw.commands.set(command.data.name, command);
+            if (command.server === "CW") {
+                clientCw.commandsCW.set(command.data.name, command);
+            } else if (command.server === "RC") {
+                clientCw.commandsRC.set(command.data.name, command);
+            } else if (!command.server) {
+                clientCw.commandsCW.set(command.data.name, command);
+                clientCw.commandsRC.set(command.data.name, command);
+            }
         } else {
             console.log(
                 `[WARNING] command: ${filePath} - missing "data" or "execute" prop`,

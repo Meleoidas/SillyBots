@@ -1,8 +1,9 @@
 const { MessageFlags } = require("discord.js");
 const { UserCw } = require("../../../db.js");
-const { getNewRole, levelComponents } = require("../../utils/LevelEmbed.js");
+const { getNewRole, levelComponents } = require("../../utils/LevelEmbedCW.js");
 
 module.exports = {
+    server: "CW",
     async execute(msg) {
 
         let user = await UserCw.findOne({ id: msg.author.id });

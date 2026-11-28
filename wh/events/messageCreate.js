@@ -1,10 +1,11 @@
 
 const { Events } = require("discord.js");
+const guildId = process.env.guildId_WH;
 
 module.exports = {
     name: Events.MessageCreate,
     async execute(msg) {
-        if (msg.channel.guildId !== "700083342376304671" || msg.author.bot) return;
+        if (msg.channel.guildId !== guildId || msg.author.bot) return;
 
         for (const messageCommand of msg.client.messageCommands) {
             try {

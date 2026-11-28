@@ -41,6 +41,7 @@ const userSchemaWh = new Schema({
     },
 });
 const UserCw = mongoose.model("cwlvl", userSchemaCw);
+const UserRc = mongoose.model("rclvl", userSchemaCw);
 const UserWh = mongoose.model("lvl", userSchemaWh);
 
 let isConnected = false;
@@ -58,4 +59,4 @@ async function connectDB() {
     }
 }
 
-module.exports = { connectDB, UserCw, UserWh };
+module.exports = { connectDB, UserCw, UserWh, UserRc };

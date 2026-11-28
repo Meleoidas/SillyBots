@@ -1,8 +1,8 @@
 const { MessageFlags } = require("discord.js");
-const { leaderboardPageComponents, scheduleLeaderboardTimeout } = require("../utils/LevelEmbed.js");
+const { leaderboardPageComponents, scheduleLeaderboardTimeout } = require("../utils/LevelEmbedCW.js");
 
 module.exports = {
-    customId: "leaderboardPage",
+    customId: "leaderboardPageCW",
     async execute(interaction) {
         const page = Number(interaction.customId.split(":")[1] || 1);
         const components = await leaderboardPageComponents(page, interaction);

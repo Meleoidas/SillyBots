@@ -6,6 +6,7 @@ const {
 const { WelcomeEmbed, welcomeChoices } = require("../../utils/WelcomeEmbed.js");
 
 module.exports = {
+    server: "CW",
     data: new SlashCommandBuilder()
         .setName("testgreet")
         .setDescription("testin")

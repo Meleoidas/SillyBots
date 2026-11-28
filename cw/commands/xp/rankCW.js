@@ -1,8 +1,9 @@
 const { SlashCommandBuilder, InteractionContextType } = require("discord.js");
 const { UserCw } = require("../../../db.js");
-const { RankEmbed, getRank } = require("../../utils/LevelEmbed.js")
+const { RankEmbed, getRank } = require("../../utils/LevelEmbedCW.js")
 
 module.exports = {
+    server: "CW",
     data: new SlashCommandBuilder()
         .setName("rank")
         .setDescription("Check your rank")
