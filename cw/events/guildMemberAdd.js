@@ -8,7 +8,7 @@ const guildId_RC = process.env.guildId_RC;
 module.exports = {
     name: Events.GuildMemberAdd,
     async execute(member) {
-        if (member.guild.id !== guildId_CW || member.guild.id !== guildId_RC) return;
+        if (member.guild.id !== guildId_CW && member.guild.id !== guildId_RC) return;
 
         try {
             if (member.guild.id == guildId_CW) {
@@ -26,7 +26,7 @@ module.exports = {
                 welcomeChoices[embed.index].reactions.forEach((reaction) =>
                     msg.react(reaction),
                 );
-            } else if (member.guild.Id == guildId_RC) {
+            } else if (member.guild.id == guildId_RC) {
                 const chat = await member.guild.channels.cache.get("1574672210856116234");
                 const hue = await member.guild.channels.cache.get("1574671942378590320");
 

@@ -50,7 +50,7 @@ class WelcomeEmbed extends EmbedBuilder {
         this.index = index;
 
         this.setColor(`#${hex}`).setThumbnail(
-            "https://media.discordapp.net/attachments/1020330308492611754/1527727662100119685/6vvf6.png",
+            "https://media.discordapp.net/stickers/1489788286669947023.gif",
         )
             .setDescription(`-# _ _𓇼𓇼 ゛<:welc1:1489830643234898120><:welc2:1489830667645616239>  ࣪ ${welcomeChoices[index].emoji[0]} 
 -# _ _⠀⠀⠀ <@&${welcomeChoices[index].role}>\`${ordinal}\` ᵎᵎ 
